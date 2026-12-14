@@ -12,10 +12,36 @@ Build a harness that turns this into a short list of bugs. For each bug it shoul
 
 ## What you get
 
-- `url-monitor-service/`: a FastAPI service that monitors URLs in the background, with a pytest suite. It contains seeded defects, and you don't know which ones or how many. Its `README.md` explains how to run it.
-- `url-monitor-service/scripts/ci.sh`: the CI pipeline (build, lint, test, production simulation). It writes all evidence to `url-monitor-service/ci-artifacts/`.
-- `url-monitor-service/scripts/generate_load.py`: runs the service against a simulated production fleet with the real monitor list (`data/monitors.seed.json`) and client traffic, and produces a large application log (`ci-artifacts/service.log`).
-- `url-monitor-service/docs/spec.md`: the functional spec, the source of truth when code and tests disagree. Section 7 describes the log format.
+- `url-monitor-service/`: the system under test, a Python service with a pytest suite. It contains seeded defects, and you don't know which ones or how many. Its `README.md` explains how to run it.
+- `url-monitor-service/scripts/ci.sh`: the CI pipeline. Run it to get the red build your harness starts from.
+- `url-monitor-service/scripts/generate_load.py`: runs the service like production and produces a large application log.
+- `url-monitor-service/docs/spec.md`: the functional spec, the source of truth when code and tests disagree.
+
+## The system under test
+
+The URL monitor service is a FastAPI application that watches HTTP endpoints for uptime.
+
+- **What it does.** It checks every configured URL on its own schedule in the background. A URL becomes DOWN after N consecutive failed checks and UP again after a successful one. The service stores the monitors, every check result and every status change in SQLite, and exposes a REST API to manage monitors and query status and history.
+- **Production setup.** At startup the service loads its monitor list from `data/monitors.seed.json`: about 60 monitors for a fictional shop's payments, checkout, identity, search, notification, billing and partner services. Those backends are simulated by `scripts/fake_fleet.py`. Like real production, some backends are healthy, some are slow or flaky, and some are really down.
+- **A CI run.** `scripts/ci.sh` runs four stages and keeps going when a stage fails, so one run collects all the evidence in `url-monitor-service/ci-artifacts/`:
+
+  | Stage | What it does | Evidence |
+  |-------|--------------|----------|
+  | build | `uv sync` with the locked dependencies | `build.txt` |
+  | lint | `ruff check` | `lint.txt` |
+  | test | `pytest` | `pytest.txt`, `junit.xml` |
+  | load | `generate_load.py`: starts the fleet and the service, sends API traffic for 3 minutes, restarts the service halfway like a deploy | `service.log`, `url_monitor.db`, console output |
+
+  Use `LOAD_DURATION=60` for a quicker run, or `SKIP_LOAD=1` to skip the load stage.
+- **The log.** `service.log` is a plain-text application log of several thousand lines per run, with one event per line followed by a traceback when there is one. It records service startup and shutdown, seed loading, every check, every UP/DOWN change and every API request:
+
+  ```
+  2026-12-14T09:30:01.123Z INFO  app.services.checker check_completed monitor_id=4 check_id=17 url=http://127.0.0.1:8900/checkout-web/ result=ok http_status=200 latency_ms=12 consecutive_failures=0/2 error=None
+  2026-12-14T09:30:07.502Z ERROR app.services.checker status_transition monitor_id=9 name='Search API' url=http://127.0.0.1:8900/search-api/health from=UP to=DOWN check_id=88
+  2026-12-14T09:30:07.611Z INFO  app.access request method=GET path=/api/v1/status/summary query='' status=200 duration_ms=3 request_id=lg-000412
+  ```
+
+  Section 7 of the spec lists every event and its level. Not every warning or error is a bug in the service: a monitored backend that is down is the service doing its job.
 
 ## Requirements
 
