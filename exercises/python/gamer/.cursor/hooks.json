@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterFileEdit": [
+      {
+        "command": ".cursor/hooks/memory-mark-edit.sh"
+      }
+    ],
+    "stop": [
+      {
+        "command": ".cursor/hooks/memory-stop.sh",
+        "loop_limit": 1
+      }
+    ]
+  }
+}
