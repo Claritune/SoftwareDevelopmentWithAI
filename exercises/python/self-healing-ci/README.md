@@ -12,10 +12,10 @@ Build a harness that turns this into a short list of bugs. For each bug it shoul
 
 ## What you get
 
-- `orderflow/`: a small Python package with a pytest suite. It contains seeded defects, and you don't know which ones or how many.
-- `scripts/generate_load.py`: produces a large application log and a binary event log.
-- `docs/orderflow-spec.md`: the functional spec, the source of truth when code and tests disagree.
-- `docs/event-log-format.md`: the format of the binary event log.
+- `url-monitor-service/`: a FastAPI service that monitors URLs in the background, with a pytest suite. It contains seeded defects, and you don't know which ones or how many. Its `README.md` explains how to run it.
+- `url-monitor-service/scripts/ci.sh`: the CI pipeline (build, lint, test, production simulation). It writes all evidence to `url-monitor-service/ci-artifacts/`.
+- `url-monitor-service/scripts/generate_load.py`: runs the service against a simulated production fleet with the real monitor list (`data/monitors.seed.json`) and client traffic, and produces a large application log (`ci-artifacts/service.log`).
+- `url-monitor-service/docs/spec.md`: the functional spec, the source of truth when code and tests disagree. Section 7 describes the log format.
 
 ## Requirements
 
@@ -33,7 +33,7 @@ Build a harness that turns this into a short list of bugs. For each bug it shoul
 ## Constraints
 
 - There is no LLM API. Agent steps run in Copilot Chat in VS Code. Design the harness so the Copilot steps could later be replaced by API calls without rewriting it.
-- Fix orderflow only through the harness, never by hand.
+- Fix the URL monitor service only through the harness, never by hand.
 - The harness must not merge to main or decide on its own what ships.
 
 ## Method: QRSPI
@@ -41,10 +41,10 @@ Build a harness that turns this into a short list of bugs. For each bug it shoul
 Work through each phase and keep its output in `docs/qrspi/`. Have the instructor review your Specify and Plan outputs before you implement.
 
 1. Question: what do you need to know before you can design this? List the open questions and the assumptions you are making.
-2. Research: explore orderflow, its tests, its logs and its spec with the agent. What kinds of failure exist? What do the logs look like?
+2. Research: explore the URL monitor service, its tests, its logs and its spec with the agent. What kinds of failure exist? What do the logs look like?
 3. Specify: write your own specification of the harness. What does it do, what are its inputs and outputs, what does a human see?
 4. Plan: break the work into steps. Decide which parts are deterministic code and which are agent judgment, and how they hand work to each other.
-5. Implement: build it, then run it end to end on orderflow.
+5. Implement: build it, then run it end to end on the URL monitor service.
 6. Verify (optional): how do you know your harness found everything?
 
 ## Things to think about
@@ -59,7 +59,7 @@ Work through each phase and keep its output in `docs/qrspi/`. Have the instructo
 
 - Your QRSPI documents.
 - The harness code and its Copilot configuration (instructions, prompts, agents).
-- A live run on orderflow that ends with a tested integration branch, or a clear report explaining what is still failing.
+- A live run on the URL monitor service that ends with a tested integration branch, or a clear report explaining what is still failing.
 
 ## Out of scope
 

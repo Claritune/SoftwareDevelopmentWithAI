@@ -1,0 +1,694 @@
+[
+  {
+    "url": "http://127.0.0.1:8900/payments-api/health",
+    "display_name": "Payments API",
+    "tags": [
+      "prod",
+      "payments",
+      "tier-1"
+    ],
+    "check_interval_seconds": 10,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/payments-api/ready",
+    "display_name": "Payments API readiness",
+    "tags": [
+      "prod",
+      "payments",
+      "tier-1"
+    ],
+    "check_interval_seconds": 15,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/payments-webhooks/healthz",
+    "display_name": "Payments webhooks",
+    "tags": [
+      "prod",
+      "payments"
+    ],
+    "check_interval_seconds": 20,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/checkout-web/",
+    "display_name": "Checkout web",
+    "tags": [
+      "prod",
+      "checkout",
+      "tier-1",
+      "frontend"
+    ],
+    "check_interval_seconds": 10,
+    "timeout_seconds": 3,
+    "failure_threshold": 2
+  },
+  {
+    "url": "http://127.0.0.1:8900/cart-service/health",
+    "display_name": "Cart service",
+    "tags": [
+      "prod",
+      "checkout"
+    ],
+    "check_interval_seconds": 15,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/auth-service/health",
+    "display_name": "Auth service",
+    "tags": [
+      "prod",
+      "identity",
+      "tier-1"
+    ],
+    "check_interval_seconds": 10,
+    "timeout_seconds": 2,
+    "failure_threshold": 2
+  },
+  {
+    "url": "http://127.0.0.1:8900/auth-jwks/.well-known/jwks.json",
+    "display_name": "Auth JWKS",
+    "tags": [
+      "prod",
+      "identity",
+      "tier-1"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/user-profile/health",
+    "display_name": "User profile",
+    "tags": [
+      "prod",
+      "identity"
+    ],
+    "check_interval_seconds": 15,
+    "timeout_seconds": 2,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/search-api/health",
+    "display_name": "Search API",
+    "tags": [
+      "prod",
+      "search"
+    ],
+    "check_interval_seconds": 10,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/search-indexer/status",
+    "display_name": "Search indexer",
+    "tags": [
+      "prod",
+      "search",
+      "batch"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/inventory-api/health",
+    "display_name": "Inventory API",
+    "tags": [
+      "prod",
+      "inventory",
+      "tier-1"
+    ],
+    "check_interval_seconds": 10,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/pricing-engine/health",
+    "display_name": "Pricing engine",
+    "tags": [
+      "prod",
+      "pricing"
+    ],
+    "check_interval_seconds": 20,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/recommendations/health",
+    "display_name": "Recommendations",
+    "tags": [
+      "prod",
+      "personalization"
+    ],
+    "check_interval_seconds": 20,
+    "timeout_seconds": 1,
+    "failure_threshold": 4
+  },
+  {
+    "url": "http://127.0.0.1:8900/notifications-email/health",
+    "display_name": "Notifications: email",
+    "tags": [
+      "prod",
+      "notifications"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/notifications-sms/health",
+    "display_name": "Notifications: SMS",
+    "tags": [
+      "prod",
+      "notifications"
+    ],
+    "check_interval_seconds": 20,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/notifications-push/health",
+    "display_name": "Notifications: push",
+    "tags": [
+      "prod",
+      "notifications"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/cdn-assets/static/ping.txt",
+    "display_name": "CDN assets",
+    "tags": [
+      "prod",
+      "edge",
+      "tier-1"
+    ],
+    "check_interval_seconds": 10,
+    "timeout_seconds": 2,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/image-resizer/health",
+    "display_name": "Image resizer",
+    "tags": [
+      "prod",
+      "edge"
+    ],
+    "check_interval_seconds": 15,
+    "timeout_seconds": 2,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/docs-portal/",
+    "display_name": "Developer docs portal",
+    "tags": [
+      "prod",
+      "docs",
+      "public"
+    ],
+    "check_interval_seconds": 60,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/status-page/",
+    "display_name": "Public status page",
+    "tags": [
+      "prod",
+      "public"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 5,
+    "failure_threshold": 2
+  },
+  {
+    "url": "http://127.0.0.1:8900/payments-api/health",
+    "display_name": "Payments API (dup from old config)",
+    "tags": [
+      "prod",
+      "payments"
+    ],
+    "check_interval_seconds": 10,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/legacy-billing/health",
+    "display_name": "Legacy billing",
+    "tags": [
+      "prod",
+      "billing",
+      "legacy"
+    ],
+    "check_interval_seconds": 60,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/reporting-api/health",
+    "display_name": "Reporting API",
+    "tags": [
+      "prod",
+      "analytics"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/analytics-collector/collect/health",
+    "display_name": "Analytics collector",
+    "tags": [
+      "prod",
+      "analytics"
+    ],
+    "check_interval_seconds": 15,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/feature-flags/health",
+    "display_name": "Feature flags",
+    "tags": [
+      "prod",
+      "platform",
+      "tier-1"
+    ],
+    "check_interval_seconds": 10,
+    "timeout_seconds": 2,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/config-service/health",
+    "display_name": "Config service",
+    "tags": [
+      "prod",
+      "platform",
+      "tier-1"
+    ],
+    "check_interval_seconds": 15,
+    "timeout_seconds": 2,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/admin-console/login",
+    "display_name": "Admin console",
+    "tags": [
+      "prod",
+      "internal"
+    ],
+    "check_interval_seconds": 60,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/order-history/health",
+    "display_name": "Order history",
+    "tags": [
+      "prod",
+      "orders"
+    ],
+    "check_interval_seconds": 20,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/shipping-rates/health",
+    "display_name": "Shipping rates",
+    "tags": [
+      "prod",
+      "orders",
+      "partner"
+    ],
+    "check_interval_seconds": 20,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/tax-calculator/health",
+    "display_name": "Tax calculator",
+    "tags": [
+      "prod",
+      "checkout"
+    ],
+    "check_interval_seconds": 20,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/fraud-check/health",
+    "display_name": "Fraud check",
+    "tags": [
+      "prod",
+      "payments",
+      "risk"
+    ],
+    "check_interval_seconds": 15,
+    "timeout_seconds": 2,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/loyalty-points/health",
+    "display_name": "Loyalty points",
+    "tags": [
+      "prod",
+      "loyalty"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/gift-cards/health",
+    "display_name": "Gift cards (decommissioned)",
+    "tags": [
+      "prod",
+      "loyalty",
+      "legacy"
+    ],
+    "check_interval_seconds": 60,
+    "timeout_seconds": 5,
+    "failure_threshold": 3,
+    "enabled": false
+  },
+  {
+    "url": "http://127.0.0.1:8900/support-chat/health",
+    "display_name": "Support chat",
+    "tags": [
+      "prod",
+      "support"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/partner-gateway/health",
+    "display_name": "Partner gateway",
+    "tags": [
+      "prod",
+      "partner",
+      "tier-1"
+    ],
+    "check_interval_seconds": 15,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "https://api.partner-ledger.example/health",
+    "display_name": "Partner ledger (external)",
+    "tags": [
+      "prod",
+      "partner",
+      "external"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/warehouse-api/health",
+    "display_name": "Warehouse API",
+    "tags": [
+      "prod",
+      "inventory"
+    ],
+    "check_interval_seconds": 20,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/returns-service/health",
+    "display_name": "Returns service",
+    "tags": [
+      "prod",
+      "orders"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "inventory-sync.internal:8900/health",
+    "display_name": "Inventory sync",
+    "tags": [
+      "prod",
+      "inventory",
+      "batch"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/checkout-api/health",
+    "display_name": "Checkout API",
+    "tags": [
+      "prod",
+      "checkout",
+      "tier-1"
+    ],
+    "check_interval_seconds": 10,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/checkout-api/ready",
+    "display_name": "Checkout API readiness",
+    "tags": [
+      "prod",
+      "checkout",
+      "tier-1"
+    ],
+    "check_interval_seconds": 10,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/session-store/health",
+    "display_name": "Session store",
+    "tags": [
+      "prod",
+      "identity",
+      "tier-1"
+    ],
+    "check_interval_seconds": 10,
+    "timeout_seconds": 2,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/media-upload/health",
+    "display_name": "Media upload",
+    "tags": [
+      "prod",
+      "edge"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/catalog-api/health",
+    "display_name": "Catalog API",
+    "tags": [
+      "prod",
+      "catalog",
+      "tier-1"
+    ],
+    "check_interval_seconds": 10,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/catalog-api/ready",
+    "display_name": "Catalog API readiness",
+    "tags": [
+      "prod",
+      "catalog"
+    ],
+    "check_interval_seconds": 20,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/reviews-service/health",
+    "display_name": "Product reviews",
+    "tags": [
+      "prod",
+      "catalog"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/coupon-service/health",
+    "display_name": "Coupon service",
+    "tags": [
+      "prod",
+      "pricing"
+    ],
+    "check_interval_seconds": 20,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/currency-rates/health",
+    "display_name": "Currency rates",
+    "tags": [
+      "prod",
+      "pricing",
+      "partner"
+    ],
+    "check_interval_seconds": 60,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/email-tracking/pixel.gif",
+    "display_name": "Email tracking pixel",
+    "tags": [
+      "prod",
+      "notifications"
+    ],
+    "check_interval_seconds": 60,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/geo-ip/health",
+    "display_name": "Geo IP lookup",
+    "tags": [
+      "prod",
+      "edge"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 2,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/subscription-billing/health",
+    "display_name": "Subscription billing",
+    "tags": [
+      "prod",
+      "billing",
+      "tier-1"
+    ],
+    "check_interval_seconds": 15,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/invoice-renderer/health",
+    "display_name": "Invoice renderer",
+    "tags": [
+      "prod",
+      "billing"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/data-export/health",
+    "display_name": "Data export",
+    "tags": [
+      "prod",
+      "analytics",
+      "batch"
+    ],
+    "check_interval_seconds": 60,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/audit-log/health",
+    "display_name": "Audit log",
+    "tags": [
+      "prod",
+      "platform",
+      "compliance"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/rate-limiter/health",
+    "display_name": "Rate limiter",
+    "tags": [
+      "prod",
+      "platform",
+      "edge"
+    ],
+    "check_interval_seconds": 10,
+    "timeout_seconds": 2,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/webhooks-out/health",
+    "display_name": "Outbound webhooks",
+    "tags": [
+      "prod",
+      "platform"
+    ],
+    "check_interval_seconds": 20,
+    "timeout_seconds": 3,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/marketing-site/",
+    "display_name": "Marketing site",
+    "tags": [
+      "prod",
+      "public",
+      "frontend"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "https://sso.acme-idp.example/.well-known/openid-configuration",
+    "display_name": "SSO identity provider (external)",
+    "tags": [
+      "prod",
+      "identity",
+      "external"
+    ],
+    "check_interval_seconds": 30,
+    "timeout_seconds": 5,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/search-api/suggest/health",
+    "display_name": "Search suggest",
+    "tags": [
+      "prod",
+      "search"
+    ],
+    "check_interval_seconds": 20,
+    "timeout_seconds": 2,
+    "failure_threshold": 3
+  },
+  {
+    "url": "http://127.0.0.1:8900/canary-eu/health",
+    "display_name": "EU canary",
+    "tags": [
+      "canary",
+      "eu"
+    ],
+    "check_interval_seconds": 15,
+    "timeout_seconds": 3,
+    "failure_threshold": 3,
+    "enabled": false
+  }
+]
