@@ -302,7 +302,7 @@ No new product behavior. Main runs the full suite and the manual checks below. F
 
 ##### Automated
 
-- [ ] `cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure` passes from a clean build directory
+- [x] `cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure` passes from a clean build directory
 
 ##### Manual
 
