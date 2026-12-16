@@ -22,4 +22,14 @@ class UrlTracker {
   std::optional<Transition> observe(
       std::size_t index, const CheckResult& result,
       std::chrono::system_clock::time_point now);
+
+ private:
+  struct UrlState {
+    bool down = false;
+    int streak = 0;
+  };
+
+  int failure_threshold_;
+  std::vector<std::string> urls_;
+  std::vector<UrlState> states_;
 };

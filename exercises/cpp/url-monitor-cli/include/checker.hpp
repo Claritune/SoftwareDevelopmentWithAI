@@ -25,4 +25,16 @@ class CurlChecker : public Checker {
  public:
   explicit CurlChecker(int timeout_seconds);
   CheckResult check(std::string_view url) override;
+
+ private:
+  class GlobalInit {
+   public:
+    GlobalInit();
+    ~GlobalInit();
+    GlobalInit(const GlobalInit&) = delete;
+    GlobalInit& operator=(const GlobalInit&) = delete;
+  };
+
+  GlobalInit global_init_;
+  int timeout_seconds_;
 };

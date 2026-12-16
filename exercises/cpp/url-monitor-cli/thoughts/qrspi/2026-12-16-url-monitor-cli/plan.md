@@ -258,8 +258,8 @@ Four agents fill their `.cpp` files and tests. They do not edit `CMakeLists.txt`
 
 ##### Automated
 
-- [ ] `cmake --build build` compiles without errors or warnings
-- [ ] `ctest --test-dir build --output-on-failure -R 'config|tracker|notifier|curl'` passes
+- [x] `cmake --build build` compiles without errors or warnings
+- [x] `ctest --test-dir build --output-on-failure -R 'config|tracker|notifier|curl'` passes
 
 ##### Manual
 
