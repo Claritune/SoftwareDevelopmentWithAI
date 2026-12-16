@@ -51,6 +51,16 @@ Each step produces a reviewable artifact. The agent does not write code until St
 - An AI coding assistant (Claude Code, Cursor, or similar) with the skills in `.cursor/skills/` loaded
 - Git
 
+## Build
+
+The build needs the system libcurl development package: `libcurl4-openssl-dev` on Debian/Ubuntu; macOS SDK curl or `brew install curl`.
+
+```bash
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
 ## How Long This Takes
 
 - Steps 1-5 (alignment): ~30-60 minutes
