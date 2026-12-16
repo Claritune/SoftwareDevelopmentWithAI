@@ -1,0 +1,15 @@
+# Python tooling around the C++ service: the simulated fleet
+# (scripts/fake_fleet.py) and the load generator (scripts/generate_load.py).
+# The service itself is built with CMake, see CMakeLists.txt.
+[project]
+name = "url-monitor-sim"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "httpx>=0.27",
+]
+
+[tool.uv]
+package = false

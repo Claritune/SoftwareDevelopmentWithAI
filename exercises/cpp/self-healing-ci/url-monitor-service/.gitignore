@@ -1,0 +1,6 @@
+build/
+ci-artifacts/
+logs/
+*.db
+.venv/
+__pycache__/
