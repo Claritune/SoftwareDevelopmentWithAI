@@ -1,0 +1,14 @@
+# Static analysis for the lint stage of scripts/ci.sh (clang-tidy over src/).
+# Every enabled check is an error: the lint stage fails on any finding.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-exception-escape,
+  -bugprone-narrowing-conversions,
+  misc-throw-by-value-catch-by-reference,
+  performance-*,
+  -performance-avoid-endl,
+  -performance-enum-size
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*/src/.*'
