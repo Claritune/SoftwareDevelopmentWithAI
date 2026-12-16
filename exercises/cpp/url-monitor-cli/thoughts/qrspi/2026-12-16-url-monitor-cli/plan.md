@@ -281,9 +281,9 @@ Signal installation stays in `main`, not in `run_monitor`, so the unit test does
 
 ##### Automated
 
-- [ ] `cmake --build build` compiles without errors or warnings
-- [ ] `ctest --test-dir build --output-on-failure` passes
-- [ ] `ctest --test-dir build --output-on-failure -R monitor` passes
+- [x] `cmake --build build` compiles without errors or warnings
+- [x] `ctest --test-dir build --output-on-failure` passes
+- [x] `ctest --test-dir build --output-on-failure -R monitor` passes
 
 ##### Manual
 
