@@ -1,0 +1,11 @@
+Homebrew LLVM version 22.1.6
+[1/2] Processing file /work/url-monitor-service/src/app.cpp.
+/work/url-monitor-service/src/app.cpp:112:12: error: catch handler catches by value; should catch by reference instead [misc-throw-by-value-catch-by-reference,-warnings-as-errors]
+  112 |   } catch (const std::exception error) {
+      |            ^
+[2/2] Processing file /work/url-monitor-service/src/routes/monitors.cpp.
+/work/url-monitor-service/src/routes/monitors.cpp:40:3: warning: do not use 'else' after 'return' [llvm-else-after-return,readability-else-after-return]
+/work/url-monitor-service/src/routes/monitors.cpp:38:5: note: previous return is here
+/work/url-monitor-service/src/routes/monitors.cpp:77:9: error: 'x' is a [weird] name [bugprone-x]
+2 warnings generated.
+Suppressed 1 warnings (1 in non-user code).

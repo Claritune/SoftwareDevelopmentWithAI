@@ -1,0 +1,216 @@
+{
+  "$defs": {
+    "AnalystDomain": {
+      "description": "Which domain analyst handles a cluster (design.md §3.1).",
+      "enum": [
+        "build",
+        "test",
+        "runtime"
+      ],
+      "title": "AnalystDomain",
+      "type": "string"
+    },
+    "AnalystFinding": {
+      "additionalProperties": false,
+      "description": "The analyst's proposal for one cluster.",
+      "properties": {
+        "bug_class": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BugClass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Suggested class when kind == 'bug'."
+        },
+        "bug_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required when kind == 'bug': analyst-local label grouping clusters that share one root cause (e.g. 'probe-rename'). Not a B-<n> id.",
+          "title": "Bug Key"
+        },
+        "cluster_id": {
+          "title": "Cluster Id",
+          "type": "string"
+        },
+        "hypotheses": {
+          "description": "Ranked, most likely first.",
+          "items": {
+            "$ref": "#/$defs/Hypothesis"
+          },
+          "title": "Hypotheses",
+          "type": "array"
+        },
+        "kind": {
+          "$ref": "#/$defs/DispositionKind"
+        },
+        "masks_other_stages": {
+          "default": false,
+          "description": "True if this cluster makes later CI stages unobservable.",
+          "title": "Masks Other Stages",
+          "type": "boolean"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required when kind == 'undetermined'.",
+          "title": "Reason"
+        },
+        "remediation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required when kind == 'environment'.",
+          "title": "Remediation"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Severity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Suggested severity when kind == 'bug'."
+        },
+        "spec_ref": {
+          "anyOf": [
+            {
+              "description": "Section of url-monitor-service/docs/spec.md in canonical form: '§<n>' or '§<n>.<m>', optionally followed by a space and the section title, e.g. '§3 Status state machine'.",
+              "examples": [
+                "§3",
+                "§7 Logging"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec Ref"
+        }
+      },
+      "required": [
+        "cluster_id",
+        "kind"
+      ],
+      "title": "AnalystFinding",
+      "type": "object"
+    },
+    "BugClass": {
+      "enum": [
+        "regression",
+        "test_defect",
+        "environment_in_repo",
+        "undetermined"
+      ],
+      "title": "BugClass",
+      "type": "string"
+    },
+    "DispositionKind": {
+      "enum": [
+        "bug",
+        "flaky",
+        "environment",
+        "expected",
+        "undetermined"
+      ],
+      "title": "DispositionKind",
+      "type": "string"
+    },
+    "Hypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "suspect_locations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Suspect Locations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "title": "Hypothesis",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "blocker",
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "agent/out/analyze-<domain>.json",
+  "properties": {
+    "domain": {
+      "$ref": "#/$defs/AnalystDomain"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/AnalystFinding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "domain",
+    "findings"
+  ],
+  "title": "AnalystOutput",
+  "type": "object"
+}

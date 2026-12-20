@@ -1,0 +1,32 @@
+-- Using the multi-header code from /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/build/_deps/json-src/include/
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/build
+[  3%] Building CXX object CMakeFiles/url_monitor_core.dir/src/app.cpp.o
+[  7%] Building CXX object CMakeFiles/url_monitor_core.dir/src/logging.cpp.o
+[ 11%] Building CXX object CMakeFiles/url_monitor_core.dir/src/seed.cpp.o
+[ 15%] Building CXX object CMakeFiles/url_monitor_core.dir/src/db/schema.cpp.o
+[ 23%] Building CXX object CMakeFiles/url_monitor_core.dir/src/settings.cpp.o
+[ 26%] Building CXX object CMakeFiles/url_monitor_core.dir/src/db/database.cpp.o
+[ 26%] Building CXX object CMakeFiles/url_monitor_core.dir/src/http/http_client.cpp.o
+[ 34%] Building CXX object CMakeFiles/url_monitor_core.dir/src/http/router.cpp.o
+[ 34%] Building CXX object CMakeFiles/url_monitor_core.dir/src/http/server.cpp.o
+[ 38%] Building CXX object CMakeFiles/url_monitor_core.dir/src/models/common.cpp.o
+[ 42%] Building CXX object CMakeFiles/url_monitor_core.dir/src/models/monitors.cpp.o
+[ 46%] Building CXX object CMakeFiles/url_monitor_core.dir/src/models/checks.cpp.o
+[ 50%] Building CXX object CMakeFiles/url_monitor_core.dir/src/repositories/checks.cpp.o
+[ 53%] Building CXX object CMakeFiles/url_monitor_core.dir/src/repositories/monitors.cpp.o
+[ 57%] Building CXX object CMakeFiles/url_monitor_core.dir/src/repositories/transitions.cpp.o
+[ 61%] Building CXX object CMakeFiles/url_monitor_core.dir/src/routes/health.cpp.o
+[ 65%] Building CXX object CMakeFiles/url_monitor_core.dir/src/routes/monitors.cpp.o
+[ 69%] Building CXX object CMakeFiles/url_monitor_core.dir/src/routes/status.cpp.o
+[ 73%] Building CXX object CMakeFiles/url_monitor_core.dir/src/services/checker.cpp.o
+[ 76%] Building CXX object CMakeFiles/url_monitor_core.dir/src/services/scheduler.cpp.o
+[ 80%] Building CXX object CMakeFiles/url_monitor_core.dir/src/util/text.cpp.o
+[ 84%] Building CXX object CMakeFiles/url_monitor_core.dir/src/util/time.cpp.o
+[ 88%] Building CXX object CMakeFiles/url_monitor_core.dir/src/util/url.cpp.o
+[ 92%] Linking CXX static library liburl_monitor_core.a
+[ 92%] Built target url_monitor_core
+[ 96%] Building CXX object CMakeFiles/url-monitor.dir/src/main.cpp.o
+[100%] Linking CXX executable url-monitor
+[100%] Built target url-monitor

@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "FixCandidateOutput": {
+      "additionalProperties": false,
+      "description": "agent/out/fix-B-<n>/cand-<k>.json — one per non-empty draft cand-<k>.",
+      "properties": {
+        "bug_id": {
+          "title": "Bug Id",
+          "type": "string"
+        },
+        "k": {
+          "minimum": 1,
+          "title": "K",
+          "type": "integer"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "risk": {
+          "minLength": 1,
+          "title": "Risk",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "spec_ref": {
+          "anyOf": [
+            {
+              "description": "Section of url-monitor-service/docs/spec.md in canonical form: '§<n>' or '§<n>.<m>', optionally followed by a space and the section title, e.g. '§3 Status state machine'.",
+              "examples": [
+                "§3",
+                "§7 Logging"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec Ref"
+        },
+        "strategy": {
+          "description": "One line: how this candidate differs from the others.",
+          "minLength": 1,
+          "title": "Strategy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bug_id",
+        "k",
+        "strategy",
+        "rationale",
+        "risk"
+      ],
+      "title": "FixCandidateOutput",
+      "type": "object"
+    },
+    "NoFixOutput": {
+      "additionalProperties": false,
+      "description": "agent/out/fix-B-<n>/no-fix.json — the fixer's explicit no_fix_reason.",
+      "properties": {
+        "bug_id": {
+          "title": "Bug Id",
+          "type": "string"
+        },
+        "no_fix_reason": {
+          "minLength": 1,
+          "title": "No Fix Reason",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "bug_id",
+        "no_fix_reason"
+      ],
+      "title": "NoFixOutput",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/FixCandidateOutput"
+    },
+    {
+      "$ref": "#/$defs/NoFixOutput"
+    }
+  ],
+  "title": "fixer output"
+}

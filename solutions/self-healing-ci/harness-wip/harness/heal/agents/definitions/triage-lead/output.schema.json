@@ -1,0 +1,219 @@
+{
+  "$defs": {
+    "Bug": {
+      "additionalProperties": false,
+      "properties": {
+        "bug_class": {
+          "$ref": "#/$defs/BugClass"
+        },
+        "clusters": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Clusters",
+          "type": "array"
+        },
+        "hypotheses": {
+          "items": {
+            "$ref": "#/$defs/Hypothesis"
+          },
+          "title": "Hypotheses",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "masked_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Masked By"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "spec_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec Ref"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "bug_class",
+        "severity",
+        "clusters",
+        "hypotheses"
+      ],
+      "title": "Bug",
+      "type": "object"
+    },
+    "BugClass": {
+      "enum": [
+        "regression",
+        "test_defect",
+        "environment_in_repo",
+        "undetermined"
+      ],
+      "title": "BugClass",
+      "type": "string"
+    },
+    "Disposition": {
+      "additionalProperties": false,
+      "properties": {
+        "bug_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bug Id"
+        },
+        "cluster_id": {
+          "title": "Cluster Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/DispositionKind"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "remediation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Remediation"
+        },
+        "spec_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec Ref"
+        }
+      },
+      "required": [
+        "cluster_id",
+        "kind"
+      ],
+      "title": "Disposition",
+      "type": "object"
+    },
+    "DispositionKind": {
+      "enum": [
+        "bug",
+        "flaky",
+        "environment",
+        "expected",
+        "undetermined"
+      ],
+      "title": "DispositionKind",
+      "type": "string"
+    },
+    "Hypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "suspect_locations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Suspect Locations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "title": "Hypothesis",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "blocker",
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "bugs": {
+      "items": {
+        "$ref": "#/$defs/Bug"
+      },
+      "title": "Bugs",
+      "type": "array"
+    },
+    "dispositions": {
+      "items": {
+        "$ref": "#/$defs/Disposition"
+      },
+      "title": "Dispositions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "dispositions",
+    "bugs"
+  ],
+  "title": "TriageResult",
+  "type": "object"
+}

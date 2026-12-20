@@ -1,0 +1,28 @@
+Homebrew LLVM version 22.1.6
+[1/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/app.cpp.
+[2/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/db/database.cpp.
+[3/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/db/schema.cpp.
+[4/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/http/http_client.cpp.
+[5/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/http/router.cpp.
+[6/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/http/server.cpp.
+[7/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/logging.cpp.
+[8/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/main.cpp.
+[9/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/models/checks.cpp.
+[10/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/models/common.cpp.
+[11/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/models/monitors.cpp.
+[12/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/repositories/checks.cpp.
+[13/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/repositories/monitors.cpp.
+[14/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/repositories/transitions.cpp.
+[15/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/routes/health.cpp.
+[16/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/routes/monitors.cpp.
+[17/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/routes/status.cpp.
+[18/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/seed.cpp.
+[19/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/services/checker.cpp.
+[20/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/services/scheduler.cpp.
+[21/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/settings.cpp.
+[22/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/util/text.cpp.
+[23/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/util/time.cpp.
+[24/24] Processing file /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/util/url.cpp.
+/Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/src/app.cpp:112:12: error: catch handler catches by value; should catch by reference instead [misc-throw-by-value-catch-by-reference,-warnings-as-errors]
+  112 |   } catch (const std::exception error) {
+      |            ^

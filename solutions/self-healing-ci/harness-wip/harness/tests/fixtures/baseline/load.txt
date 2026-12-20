@@ -1,0 +1,7 @@
+fleet up on http://127.0.0.1:8900
+service up on http://127.0.0.1:8000 (run 1/2), sending ~15 rps for 30s
+service up on http://127.0.0.1:8000 (run 2/2), sending ~15 rps for 30s
+
+service exit codes: [0, 0]
+log: /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/ci-artifacts/service.log (1416 lines)
+client-side responses: {'200': 747, '201': 37, '204': 12, '404': 70, '409': 11, '422': 21, '500': 2}

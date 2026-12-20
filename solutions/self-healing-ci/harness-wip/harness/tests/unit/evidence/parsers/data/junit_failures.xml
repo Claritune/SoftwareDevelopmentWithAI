@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="5"
+	failures="3"
+	disabled="1"
+	skipped="0"
+	hostname=""
+	time="60"
+	timestamp="2026-12-16T15:27:57"
+	>
+	<testcase name="HealthTest.ReturnsOk" classname="HealthTest.ReturnsOk" time="0.01" status="run">
+		<properties/>
+		<system-out>[ RUN      ] HealthTest.ReturnsOk
+[       OK ] HealthTest.ReturnsOk (0 ms)
+</system-out>
+	</testcase>
+	<testcase name="StateMachineTest.GoesDownAfterThreshold" classname="StateMachineTest.GoesDownAfterThreshold" time="0.02" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>Running main() from gtest_main.cc
+[ RUN      ] StateMachineTest.GoesDownAfterThreshold
+/work/url-monitor-service/tests/test_checker.cpp:42: Failure
+Expected equality of these values:
+  tracker.status()
+    Which is: &quot;UP&quot;
+  &quot;DOWN&quot;
+
+[  FAILED  ] StateMachineTest.GoesDownAfterThreshold (0 ms)
+</system-out>
+	</testcase>
+	<testcase name="SchedulerTest.StopsOnSignal" classname="SchedulerTest.StopsOnSignal" time="60.01" status="fail">
+		<failure message="Timeout"/>
+		<properties/>
+		<system-out>[ RUN      ] SchedulerTest.StopsOnSignal
+</system-out>
+	</testcase>
+	<testcase name="PaginationTest.Clamps/0" classname="PaginationTest.Clamps/0" time="0.03" status="fail">
+		<failure message="SegFault"/>
+		<properties/>
+		<system-out>[ RUN      ] PaginationTest.Clamps/0
+</system-out>
+	</testcase>
+	<testcase name="LoggingTest.DISABLED_Verbose" classname="LoggingTest.DISABLED_Verbose" time="0" status="disabled">
+		<skipped message="Disabled"/>
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+</testsuite>

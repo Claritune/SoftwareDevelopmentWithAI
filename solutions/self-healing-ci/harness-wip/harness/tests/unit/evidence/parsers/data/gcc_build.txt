@@ -1,0 +1,14 @@
+[ 50%] Building CXX object CMakeFiles/url_monitor_core.dir/src/services/checker.cpp.o
+In file included from /work/url-monitor-service/src/services/checker.cpp:1:
+/work/url-monitor-service/src/services/checker.hpp:9:10: fatal error: missing_header.hpp: No such file or directory
+    9 | #include "missing_header.hpp"
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/work/url-monitor-service/src/app.cpp: In function 'int urlmon::run()':
+/work/url-monitor-service/src/app.cpp:30:7: warning: unused variable 'x' [-Wunused-variable]
+   30 |   int x = 0;
+      |       ^
+/work/url-monitor-service/src/app.cpp:12:6: note: declared here
+/work/url-monitor-service/src/util/url.cpp:5: error: expected ';' before '}' token
+make[2]: *** [CMakeFiles/url_monitor_core.dir/src/services/checker.cpp.o] Error 1
+make: *** [all] Error 2

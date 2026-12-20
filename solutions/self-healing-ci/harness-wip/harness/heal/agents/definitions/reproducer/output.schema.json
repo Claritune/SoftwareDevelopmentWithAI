@@ -1,0 +1,58 @@
+{
+  "$defs": {
+    "ReproKind": {
+      "enum": [
+        "gtest",
+        "existing_test",
+        "compile",
+        "runtime"
+      ],
+      "title": "ReproKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "agent/out/repro-B-<n>.json — describes the reproduction in the draft worktree.",
+  "properties": {
+    "bug_id": {
+      "title": "Bug Id",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/ReproKind",
+      "description": "gtest: new/changed test in the draft (diff required); existing_test: test_defect bug, name the existing failing test, no diff; compile: the build failure itself is the repro; runtime: load run + log/DB signatures that must be present on base."
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "signatures": {
+      "description": "runtime kind: cluster sigs (from clusters.json) of this bug.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Signatures",
+      "type": "array"
+    },
+    "tests": {
+      "description": "GoogleTest full names 'Suite.Name' that must fail on base.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Tests",
+      "type": "array"
+    }
+  },
+  "required": [
+    "bug_id",
+    "kind"
+  ],
+  "title": "ReproOutput",
+  "type": "object"
+}

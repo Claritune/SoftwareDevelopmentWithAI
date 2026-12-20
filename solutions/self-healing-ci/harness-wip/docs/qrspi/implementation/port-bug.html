@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet port bug</title>
+<meta name="claude:search" content="An engineering explainer of a bug in a CI harness: the load stage started the simulated backend fleet on a leased port while the monitor seed file still pointed at the default port, so every seeded monitor probed a dead port. Side-by-side before and after diagrams, a parallel-runs diagram, measured numbers from the broken and fixed runs, and the fix code. A postmortem or incident write-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d6170,#a3a6b8);--line:light-dark(#d9dbe3,#2c2f44);--soft:light-dark(#f3f4f8,#161828);--acc:light-dark(#1d2bd8,#8b94ff);--bad:light-dark(#c62d1f,#ff7a6b);--good:light-dark(#0f7a4a,#5fd59a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.col{max-width:68ch}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(24px,3vw,32px);margin-top:.2em}
+p{margin:0 0 1em}
+.lead{font-size:clamp(17px,2vw,19px)}
+.hero{background:var(--soft);border-bottom:1px solid var(--line)}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+p code,li code{background:var(--soft);padding:1px 5px;border-radius:4px}
+.hero p code{background:var(--bg)}
+nav.scroll{display:flex;gap:18px;padding-block:12px;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav a{color:var(--acc);text-decoration:none;font-weight:500;flex:none}
+nav a:hover{text-decoration:underline}
+figure{margin:24px 0}
+figcaption{color:var(--mute);font-size:15px;margin-top:8px;max-width:72ch}
+.diag{overflow-x:auto}
+.diag svg{display:block;width:100%;min-width:640px;height:auto;color:var(--ink)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px}
+.tag{display:inline-block;font-weight:600;font-size:14px;padding:3px 10px;border-radius:99px;margin-bottom:6px}
+.tag.b{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.tag.g{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.bars{display:grid;gap:18px;margin-top:8px}
+.metric b{display:block;font-weight:600;margin-bottom:4px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;align-items:center;gap:10px;font-size:15px}
+.row span:first-child{color:var(--mute)}
+.track{height:14px;background:var(--soft);border-radius:3px;overflow:hidden}
+.fill{height:100%;border-radius:3px}
+.fill.b{background:var(--bad)}.fill.g{background:var(--good)}.fill.n{background:var(--mute)}
+.num{text-align:end;font-variant-numeric:tabular-nums;font-weight:600}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 28px}
+.big div{padding:16px 14px 16px 0}
+.big strong{display:block;font-family:Spectral,Georgia,serif;font-size:clamp(30px,4vw,42px);line-height:1;color:var(--bad)}
+.big strong.ok{color:var(--good)}
+.big span{color:var(--mute);font-size:15px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0;overflow-x:auto}
+.code{position:relative;margin:16px 0 24px}
+.code button{position:absolute;top:8px;right:8px;font:500 14px Inter,sans-serif;min-height:36px;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.code button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+ul{padding-left:1.2em}li{margin-bottom:.45em}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.4em;margin-bottom:.9em}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:1.7em;height:1.7em;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<div class="col">
+<h1>Why the load stage probed a dead port</h1>
+<p class="lead">To let candidate fixes run in parallel, the CI runner moves each load run onto its own leased ports. The simulated fleet moved to <code>:18900</code>. The 57 local monitors in the seed file still pointed at <code>127.0.0.1:8900</code>, where nothing was listening. Every seeded check failed to connect, monitors went DOWN, and the baseline log filled with failures that weren't real.</p>
+<p class="lead"><strong>Fix:</strong> when the fleet runs on a leased port, the runner writes a copy of the seed file pointing at that port and passes it with <code>--seed-file</code>. The rerun now matches the reference CI run exactly.</p>
+</div>
+<div class="big">
+<div><strong>121</strong><span>failed checks in the broken run (reference: 13)</span></div>
+<div><strong>15</strong><span>monitors marked DOWN (reference: 1)</span></div>
+<div><strong class="ok">13 · 1</strong><span>failures and DOWN after the fix, same as the reference</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll band" style="padding-block:12px" aria-label="Sections">
+<a href="#mechanism">Mechanism</a><a href="#why-lease">Why ports are leased</a><a href="#evidence">Evidence</a><a href="#fix">The fix</a><a href="#why-missed">Why tests missed it</a><a href="#lessons">What changed</a>
+</nav>
+
+<section class="band" id="mechanism">
+<div class="wrap">
+<h2>Two sides of the same port, configured in different places</h2>
+<p class="col">The load stage runs <code>generate_load.py</code>. It starts two processes: the fake fleet (the "production" backends) and the URL monitor service. The fleet's port comes from a command-line flag. The URLs the service probes come from a data file, the seed. The runner changed the flag but never touched the data.</p>
+
+<div class="pair">
+<figure>
+<span class="tag b">Before: broken</span>
+<div class="diag">
+<svg viewBox="0 0 520 360" role="img" aria-label="Before the fix: the fleet listens on port 18900 while the service, loaded from a seed file with port 8900, probes port 8900 where nothing listens.">
+<defs>
+<marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+<marker id="a1r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--bad)"/></marker>
+</defs>
+<g font-family="Inter, sans-serif" font-size="13" fill="currentColor">
+<rect x="20" y="20" width="200" height="56" rx="8" fill="var(--soft)" stroke="currentColor"/>
+<text x="120" y="44" text-anchor="middle" font-weight="600">heal CI runner</text>
+<text x="120" y="63" text-anchor="middle" fill="var(--mute)">leases 18000 / 18900</text>
+
+<rect x="20" y="130" width="200" height="56" rx="8" fill="var(--soft)" stroke="currentColor"/>
+<text x="120" y="154" text-anchor="middle" font-weight="600">generate_load.py</text>
+<text x="120" y="173" text-anchor="middle" fill="var(--mute)">--fleet-port 18900</text>
+<line x1="120" y1="76" x2="120" y2="128" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+<text x="128" y="106" fill="var(--mute)">ports only</text>
+
+<rect x="300" y="20" width="200" height="56" rx="8" fill="var(--bg)" stroke="currentColor" stroke-dasharray="4 3"/>
+<text x="400" y="44" text-anchor="middle" font-weight="600">monitors.seed.json</text>
+<text x="400" y="63" text-anchor="middle" fill="var(--bad)">57 × 127.0.0.1:8900</text>
+
+<rect x="20" y="250" width="200" height="56" rx="8" fill="var(--soft)" stroke="currentColor"/>
+<text x="120" y="274" text-anchor="middle" font-weight="600">fake fleet</text>
+<text x="120" y="293" text-anchor="middle" fill="var(--mute)">listening on :18900</text>
+<line x1="90" y1="186" x2="90" y2="248" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+<text x="20" y="222" fill="var(--mute)">starts</text>
+
+<rect x="300" y="190" width="200" height="56" rx="8" fill="var(--soft)" stroke="currentColor"/>
+<text x="400" y="214" text-anchor="middle" font-weight="600">url-monitor service</text>
+<text x="400" y="233" text-anchor="middle" fill="var(--mute)">:18000, checker</text>
+<path d="M220 168 L290 205" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#a1)"/>
+<text x="236" y="176" fill="var(--mute)">starts</text>
+<line x1="400" y1="76" x2="400" y2="188" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a1)"/>
+<text x="408" y="136" fill="var(--mute)">SEED_FILE</text>
+
+<rect x="300" y="290" width="200" height="50" rx="8" fill="none" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="400" y="312" text-anchor="middle" fill="var(--bad)" font-weight="600">:8900</text>
+<text x="400" y="330" text-anchor="middle" fill="var(--bad)">nothing listening</text>
+<line x1="400" y1="246" x2="400" y2="288" stroke="var(--bad)" stroke-width="2" marker-end="url(#a1r)"/>
+<text x="408" y="272" fill="var(--bad)">probes</text>
+<text x="226" y="300" fill="var(--mute)">idle,</text>
+<text x="226" y="316" fill="var(--mute)">never probed</text>
+</g>
+</svg>
+</div>
+<figcaption>The fleet followed the leased port. The service followed the seed file, which still said 8900. The two never met.</figcaption>
+</figure>
+
+<figure>
+<span class="tag g">After: fixed</span>
+<div class="diag">
+<svg viewBox="0 0 520 360" role="img" aria-label="After the fix: the runner writes seed.rewritten.json with port 18900 and passes it with --seed-file, so the service probes the fleet on 18900.">
+<defs>
+<marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+<marker id="a2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--good)"/></marker>
+</defs>
+<g font-family="Inter, sans-serif" font-size="13" fill="currentColor">
+<rect x="20" y="20" width="200" height="56" rx="8" fill="var(--soft)" stroke="currentColor"/>
+<text x="120" y="44" text-anchor="middle" font-weight="600">heal CI runner</text>
+<text x="120" y="63" text-anchor="middle" fill="var(--mute)">leases 18000 / 18900</text>
+
+<rect x="300" y="20" width="200" height="56" rx="8" fill="var(--bg)" stroke="var(--good)" stroke-width="1.5"/>
+<text x="400" y="44" text-anchor="middle" font-weight="600">seed.rewritten.json</text>
+<text x="400" y="63" text-anchor="middle" fill="var(--good)">57 × 127.0.0.1:18900</text>
+<line x1="220" y1="48" x2="298" y2="48" stroke="var(--good)" stroke-width="2" marker-end="url(#a2g)"/>
+<text x="230" y="40" fill="var(--good)">writes</text>
+
+<rect x="20" y="130" width="200" height="56" rx="8" fill="var(--soft)" stroke="currentColor"/>
+<text x="120" y="154" text-anchor="middle" font-weight="600">generate_load.py</text>
+<text x="120" y="173" text-anchor="middle" fill="var(--mute)">--fleet-port + --seed-file</text>
+<line x1="120" y1="76" x2="120" y2="128" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/>
+
+<rect x="20" y="250" width="200" height="56" rx="8" fill="var(--soft)" stroke="var(--good)" stroke-width="1.5"/>
+<text x="120" y="274" text-anchor="middle" font-weight="600">fake fleet</text>
+<text x="120" y="293" text-anchor="middle" fill="var(--mute)">listening on :18900</text>
+<line x1="90" y1="186" x2="90" y2="248" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/>
+<text x="20" y="222" fill="var(--mute)">starts</text>
+
+<rect x="300" y="190" width="200" height="56" rx="8" fill="var(--soft)" stroke="currentColor"/>
+<text x="400" y="214" text-anchor="middle" font-weight="600">url-monitor service</text>
+<text x="400" y="233" text-anchor="middle" fill="var(--mute)">:18000, checker</text>
+<path d="M220 168 L290 205" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+<text x="236" y="176" fill="var(--mute)">starts</text>
+<line x1="400" y1="76" x2="400" y2="188" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a2)"/>
+<text x="408" y="136" fill="var(--mute)">SEED_FILE</text>
+
+<path d="M300 232 C 260 250, 250 268, 222 276" stroke="var(--good)" stroke-width="2" fill="none" marker-end="url(#a2g)"/>
+<text x="252" y="300" fill="var(--good)">probes :18900</text>
+</g>
+</svg>
+</div>
+<figcaption>The runner now changes the data along with the flag. The worktree's own seed file is left untouched; the copy lives in the run's artifacts, where it also serves as evidence.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="band" id="why-lease" style="background:var(--soft)">
+<div class="wrap grid2">
+<div>
+<h2>Why ports are leased at all</h2>
+<p><code>scripts/ci.sh</code> always uses the service's defaults, 8000 and 8900. One run at a time is fine with fixed ports. The harness is different: it verifies up to four candidate fixes at once, and each candidate's 60-second load run needs its own fleet and service.</p>
+<p>So the CI runner takes a port pair from a pool, <code>18000+i</code> and <code>18900+i</code>, with a bind test, and passes it to <code>generate_load.py</code>. The baseline run takes a lease too, which is how the bug showed up before any parallel run existed.</p>
+<p>The seed file was written for the default setup. Nothing in it changes with the port flags.</p>
+</div>
+<figure>
+<div class="diag">
+<svg viewBox="0 0 520 250" role="img" aria-label="Four candidate runs in parallel, each with its own service and fleet port and its own rewritten seed file.">
+<g font-family="Inter, sans-serif" font-size="13" fill="currentColor">
+<text x="10" y="22" font-weight="600">port pool, one lease per run</text>
+<g id="lanes"></g>
+</g>
+</svg>
+</div>
+<figcaption>Each parallel run gets its own pair and its own rewritten seed. Without the rewrite, all four services would probe 8900: either nothing, or whatever ci.sh happened to be running there.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band" id="evidence">
+<div class="wrap">
+<h2>The broken baseline looked like an outage that never happened</h2>
+<p class="col">The same seeded load (60 s, seed 42) gave these numbers. The failed checks in the broken run read <code>Failed to connect to 127.0.0.1 port 8900</code>. The fixed run reproduces the reference <code>ci.sh</code> run to the count, which also shows the seeded load is repeatable once the ports line up.</p>
+<div class="bars" id="bars"></div>
+<p class="col" style="margin-top:20px">The client-side 500s moved too, from 2 to 103. We didn't trace their cause, because that run was discarded. Either way, triage would have chased problems the real setup doesn't have.</p>
+</div>
+</section>
+
+<section class="band" id="fix" style="background:var(--soft)">
+<div class="wrap grid2">
+<div>
+<h2>The fix rewrites a copy, never the source</h2>
+<ol class="steps">
+<li>On the load stage, if the leased fleet port is not 8900, read the worktree's <code>data/monitors.seed.json</code>.</li>
+<li>Replace only <code>127.0.0.1:8900</code> and <code>localhost:8900</code>. The two external partner URLs (<code>api.partner-ledger.example</code>, <code>sso.acme-idp.example</code>) stay as they are.</li>
+<li>Write the result to <code>ci-artifacts/seed.rewritten.json</code> and pass <code>--seed-file</code> to <code>generate_load.py</code>.</li>
+<li>With default ports, or with no seed file, nothing is rewritten and no flag is added, so behaviour matches <code>ci.sh</code>.</li>
+</ol>
+<p>The worktree is never modified, so the fix can't show up in a candidate's diff or trip the G1 check.</p>
+</div>
+<div>
+<div class="code">
+<button type="button" id="copy">Copy</button>
+<pre><code id="src">def rewrite_seed_text(text: str, fleet_port: int) -&gt; str:
+    """Point the seed's local fleet URLs (127.0.0.1/localhost:8900)
+    at `fleet_port`; every other host is left alone."""
+    hosts = "|".join(re.escape(h) for h in SEED_FLEET_HOSTS)
+    return re.sub(rf"(?&lt;=[/@])({hosts}):{SEED_FLEET_PORT}(?!\d)",
+                  rf"\g&lt;1&gt;:{fleet_port}", text)
+
+
+def rewrite_seed_file(seed: Path, out: Path, fleet_port: int) -&gt; Path | None:
+    if fleet_port == SEED_FLEET_PORT or not seed.is_file():
+        return None
+    out.write_text(rewrite_seed_text(seed.read_text("utf-8"), fleet_port), "utf-8")
+    return out
+
+# load stage
+seed = rewrite_seed_file(ctx.service / SEED_FILE,
+                         ctx.artifacts / REWRITTEN_SEED, o.ports.fleet)
+if seed is not None:
+    cmd += ["--seed-file", str(seed)]</code></pre>
+</div>
+<p style="color:var(--mute);font-size:15px">From <code>harness/heal/infra/ci_runner.py</code>, lightly trimmed.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="why-missed">
+<div class="wrap grid2">
+<div>
+<h2>Why the tests passed anyway</h2>
+<p>The CI runner's tests use fake cmake, ctest and uv, by design: no test builds or runs the real service. The port test checked that <code>--service-port</code> and <code>--fleet-port</code> appeared in the command line. That was true, and it said nothing about whether the service would find the fleet.</p>
+<p>The link between the two lives in a data file read by a different process. No unit test followed the value from the lease to the URL the service probes.</p>
+</div>
+<div>
+<h2>How it was caught</h2>
+<p>The gate-1 code review flagged it from reading <code>generate_load.py</code> and the seed file. The live baseline confirmed it: 121 failed checks, failing to connect to port 8900, where the reference run had 13 real ones (404s and 307s from backends the fleet declares broken).</p>
+<p>Comparing the live run with the reference numbers is what made the review's finding certain, not just plausible.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="lessons" style="background:var(--soft)">
+<div class="wrap">
+<h2>What changed beyond the one-line cause</h2>
+<ul class="col">
+<li><strong>A test that follows the value.</strong> The new test runs the load stage with a leased port and opens the seed file actually passed to the script. It checks that every local URL uses the leased port, that no <code>:8900</code> remains, that external hosts are unchanged, and that the worktree's seed is untouched.</li>
+<li><strong>Default ports stay identical to <code>ci.sh</code>.</strong> A separate test checks that no rewrite and no extra flag happen without a lease, or with port 8900.</li>
+<li><strong>The gate compares its live run with a reference.</strong> A real <code>heal start</code> isn't trusted until its counts (OK and failed checks, DOWN transitions, crashes, client status codes) match the reference <code>ci.sh</code> run. After the fix they matched exactly: 184 OK, 13 failed, 1 DOWN, 22 <code>check_crashed</code>, two 500s.</li>
+<li><strong>The same idea applies to every value the harness changes.</strong> Wherever the harness changes a setting (ports, build dirs, artifact paths), the verification has to follow it to where it's consumed, not just to the command line.</li>
+</ul>
+</div>
+</section>
+
+<script>
+{
+const data=[
+ {k:"Failed checks",ref:13,bad:121,fix:13},
+ {k:"Successful checks",ref:184,bad:94,fix:184},
+ {k:"DOWN transitions",ref:1,bad:15,fix:1},
+ {k:"Client HTTP 500s",ref:2,bad:103,fix:2}
+];
+const bars=document.getElementById('bars');
+bars.innerHTML=data.map(d=>{const m=Math.max(d.ref,d.bad,d.fix);
+ const r=(lab,v,c)=>`<div class="row"><span>${lab}</span><div class="track"><div class="fill ${c}" style="width:${(v/m*100).toFixed(1)}%"></div></div><span class="num">${v}</span></div>`;
+ return `<div class="metric"><b>${d.k}</b>${r('Reference',d.ref,'n')}${r('Broken run',d.bad,'b')}${r('Fixed run',d.fix,'g')}</div>`}).join('');
+
+const lanes=document.getElementById('lanes');
+const runs=[["baseline",0],["B-1 / cand-1",1],["B-1 / cand-2",2],["B-2 / cand-1",3]];
+lanes.innerHTML=runs.map(([n,i])=>{const y=44+i*50;
+ return `<rect x="10" y="${y}" width="150" height="36" rx="6" fill="var(--bg)" stroke="currentColor"/><text x="85" y="${y+23}" text-anchor="middle">${n}</text>`+
+ `<rect x="185" y="${y}" width="135" height="36" rx="6" fill="var(--bg)" stroke="currentColor"/><text x="252" y="${y+16}" text-anchor="middle" fill="var(--mute)">service</text><text x="252" y="${y+31}" text-anchor="middle" font-weight="600">:${18000+i}</text>`+
+ `<rect x="345" y="${y}" width="165" height="36" rx="6" fill="var(--bg)" stroke="var(--good)"/><text x="427" y="${y+16}" text-anchor="middle" fill="var(--mute)">fleet + seed</text><text x="427" y="${y+31}" text-anchor="middle" font-weight="600" fill="var(--good)">:${18900+i}</text>`}).join('');
+
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('src').textContent);btn.textContent='Copied'}catch(e){btn.textContent='Select and copy'}setTimeout(()=>btn.textContent='Copy',1600)});
+}
+</script>
+</body>
+</html>

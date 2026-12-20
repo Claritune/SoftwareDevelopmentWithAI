@@ -1,0 +1,6 @@
+[
+  {"duration_s": 5.0, "exit_code": 0, "log_file": "build.txt", "stage": "build", "status": "pass"},
+  {"duration_s": 24.0, "exit_code": 1, "log_file": "lint.txt", "stage": "lint", "status": "fail"},
+  {"duration_s": 2.0, "exit_code": 8, "log_file": "test.txt", "stage": "test", "status": "fail"},
+  {"duration_s": 63.0, "exit_code": 0, "log_file": "load.txt", "stage": "load", "status": "pass"}
+]

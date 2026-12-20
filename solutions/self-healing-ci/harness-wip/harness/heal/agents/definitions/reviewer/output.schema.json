@@ -1,0 +1,6 @@
+{
+  "description": "agent/out/review/B-<n>.md: markdown comparing the bug's candidates (risk, what each changes, spec fit); at most 6 non-blank lines. Advisory only.",
+  "minLength": 1,
+  "title": "ReviewMarkdown",
+  "type": "string"
+}

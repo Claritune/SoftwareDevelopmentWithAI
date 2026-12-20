@@ -1,0 +1,68 @@
+--- build tests
+[  4%] Built target gtest
+[  9%] Built target gtest_main
+[ 66%] Built target url_monitor_core
+[ 71%] Building CXX object CMakeFiles/url_monitor_tests.dir/tests/test_api_history.cpp.o
+[ 71%] Building CXX object CMakeFiles/url_monitor_tests.dir/tests/support.cpp.o
+[ 78%] Building CXX object CMakeFiles/url_monitor_tests.dir/tests/test_api_monitors.cpp.o
+[ 78%] Building CXX object CMakeFiles/url_monitor_tests.dir/tests/test_health.cpp.o
+[ 78%] Building CXX object CMakeFiles/url_monitor_tests.dir/tests/test_checker.cpp.o
+[ 80%] Building CXX object CMakeFiles/url_monitor_tests.dir/tests/test_fleet_smoke.cpp.o
+[ 83%] Building CXX object CMakeFiles/url_monitor_tests.dir/tests/test_integration.cpp.o
+[ 85%] Building CXX object CMakeFiles/url_monitor_tests.dir/tests/test_logging.cpp.o
+[ 88%] Building CXX object CMakeFiles/url_monitor_tests.dir/tests/test_pagination.cpp.o
+[ 95%] Building CXX object CMakeFiles/url_monitor_tests.dir/tests/test_seed.cpp.o
+[ 95%] Building CXX object CMakeFiles/url_monitor_tests.dir/tests/test_probe.cpp.o
+[ 95%] Building CXX object CMakeFiles/url_monitor_tests.dir/tests/test_scheduler.cpp.o
+/Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/tests/test_fleet_smoke.cpp:14:30: error: use of undeclared identifier 'check_url'
+   14 |   const CheckResult result = check_url(client, kFleetUrl + "/payments-api/health", 3.0);
+      |                              ^
+/Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/tests/test_probe.cpp:20:30: error: use of undeclared identifier 'check_url'
+   20 |   const CheckResult result = check_url(*client, "https://example.com/health", 5.0);
+      |                              ^
+/Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/tests/test_probe.cpp:35:30: error: use of undeclared identifier 'check_url'
+   35 |   const CheckResult result = check_url(*client, "https://example.com/health", 5.0);
+      |                              ^
+/Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/tests/test_probe.cpp:49:30: error: use of undeclared identifier 'check_url'
+   49 |   const CheckResult result = check_url(client, "https://example.com/health", 5.0);
+      |                              ^
+/Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/tests/test_probe.cpp:63:30: error: use of undeclared identifier 'check_url'
+   63 |   const CheckResult result = check_url(realistic_backend, "https://example.com/health", 5.0);
+      |                              ^
+1 error generated.
+make[3]: *** [CMakeFiles/url_monitor_tests.dir/tests/test_fleet_smoke.cpp.o] Error 1
+make[3]: *** Waiting for unfinished jobs....
+4 errors generated.
+make[3]: *** [CMakeFiles/url_monitor_tests.dir/tests/test_probe.cpp.o] Error 1
+make[2]: *** [CMakeFiles/url_monitor_tests.dir/all] Error 2
+make[1]: *** [CMakeFiles/url_monitor_tests.dir/rule] Error 2
+make: *** [url_monitor_tests] Error 2
+--- run tests
+Test project /Users/bigromanov/Code/ai/SoftwareDevelopmentWithAI/exercises/cpp/self-healing-ci/url-monitor-service/build
+    Start 1: url_monitor_tests_NOT_BUILT
+Could not find executable url_monitor_tests_NOT_BUILT
+Looked in the following places:
+url_monitor_tests_NOT_BUILT
+url_monitor_tests_NOT_BUILT
+Release/url_monitor_tests_NOT_BUILT
+Release/url_monitor_tests_NOT_BUILT
+Debug/url_monitor_tests_NOT_BUILT
+Debug/url_monitor_tests_NOT_BUILT
+MinSizeRel/url_monitor_tests_NOT_BUILT
+MinSizeRel/url_monitor_tests_NOT_BUILT
+RelWithDebInfo/url_monitor_tests_NOT_BUILT
+RelWithDebInfo/url_monitor_tests_NOT_BUILT
+Deployment/url_monitor_tests_NOT_BUILT
+Deployment/url_monitor_tests_NOT_BUILT
+Development/url_monitor_tests_NOT_BUILT
+Development/url_monitor_tests_NOT_BUILT
+Unable to find executable: url_monitor_tests_NOT_BUILT
+1/1 Test #1: url_monitor_tests_NOT_BUILT ......***Not Run   0.00 sec
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.00 sec
+
+The following tests FAILED:
+	  1 - url_monitor_tests_NOT_BUILT (Not Run)
+Errors while running CTest

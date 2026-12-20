@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="1"
+	failures="0"
+	disabled="0"
+	skipped="1"
+	hostname=""
+	time="0"
+	timestamp="2026-12-16T15:27:57"
+	>
+	<testcase name="url_monitor_tests_NOT_BUILT" classname="url_monitor_tests_NOT_BUILT" time="0" status="notrun">
+		<skipped message="Unable to find executable"/>
+		<properties/>
+		<system-out>Unable to find executable: url_monitor_tests_NOT_BUILT</system-out>
+	</testcase>
+</testsuite>

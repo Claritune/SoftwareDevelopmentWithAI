@@ -1,0 +1,17 @@
+2026-12-16T13:27:58.819Z INFO  app.main service_starting tick_s=1
+2026-12-16T13:27:58.861Z INFO  app.seed seed_monitor_created monitor_id=9 name='Search API' url=http://127.0.0.1:8900/search-api/health interval_s=10
+2026-12-16T13:27:59.021Z INFO  app.access request method=GET path=/api/v1/monitors query='limit=10&offset=0' status=200 duration_ms=0 request_id=lg-000011
+2026-12-16T13:27:59.022Z INFO  app.access request method=GET path=/ready query='' status=200 duration_ms=0 request_id=x
+2026-12-16T13:27:58.900Z WARNING app.seed seed_entry_invalid index=38 errors=1 first_error="URL scheme should be 'http' or 'https'"
+2026-12-16T13:27:58.901Z INFO  app.seed seed_monitor_created name='it\'s a \\path\nnext' tags=None
+2026-12-16T13:28:07.502Z ERROR app.services.scheduler cycle_crashed
+  Exception: std::runtime_error: cycle failed
+  Caused by: std::system_error: database is locked
+2026-12-16T13:28:08.000Z ERROR app.access request_failed method=POST path=/api/v1/monitors duration_ms=10 request_id=lg-000433
+  Exception: std::exception: std::exception
+garbage line without a header
+
+  orphan detail line after garbage
+2026-12-16T13:28:09.000Z INFO  app.main bad_tokens this is free text
+2026-12-16T13:28:10.000Z INFO  app.main unterminated name='oops
+2026-12-16T13:28:11.000Z INFO  app.main service_stopped
