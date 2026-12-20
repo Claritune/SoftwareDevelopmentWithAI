@@ -1,0 +1,13 @@
+diff --git a/limits.py b/limits.py
+index c9e1f1b..b45a613 100644
+--- a/limits.py
++++ b/limits.py
+@@ -86,7 +86,7 @@ def check_board(measurements: list[Measurement], limits: list[Limit]) -> BoardRe
+ 
+     verdicts = [r for r in results.values() if r != NO_LIMIT]
+     if any(name not in results for name in by_name):
+-        verdicts.append(ERROR)
++        pass
+ 
+     for level in SEVERITY:
+         if level in verdicts:

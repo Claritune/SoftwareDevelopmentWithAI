@@ -1,0 +1,13 @@
+diff --git a/limits.py b/limits.py
+index c9e1f1b..9c16237 100644
+--- a/limits.py
++++ b/limits.py
+@@ -49,7 +49,7 @@ def convert(value: float, from_unit: str, to_unit: str) -> float | None:
+     base_to, factor_to = _SCALE[to_unit]
+     if base_from != base_to:
+         return None
+-    return value * factor_from / factor_to
++    return value * factor_to / factor_from
+ 
+ 
+ def check(measurement: Measurement, limit: Limit) -> str:

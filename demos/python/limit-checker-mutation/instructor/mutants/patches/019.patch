@@ -1,0 +1,13 @@
+diff --git a/limits.py b/limits.py
+index c9e1f1b..69c7bad 100644
+--- a/limits.py
++++ b/limits.py
+@@ -101,7 +101,7 @@ def should_retest(verdict: str, attempt: int, max_attempts: int = 3) -> bool:
+ def _percent(part: int, whole: int) -> float:
+     if whole == 0:
+         return 0.0
+-    return round(100 * part / whole, 1)
++    return round(100 * part / whole)
+ 
+ 
+ def yield_report(runs: list[tuple[str, int, str]]) -> dict:

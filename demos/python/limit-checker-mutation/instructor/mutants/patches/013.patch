@@ -1,0 +1,13 @@
+diff --git a/limits.py b/limits.py
+index c9e1f1b..a3cf7a7 100644
+--- a/limits.py
++++ b/limits.py
+@@ -12,7 +12,7 @@ ERROR = "ERROR"
+ NO_LIMIT = "NO_LIMIT"
+ 
+ # Worst first. Used to pick the board verdict.
+-SEVERITY = [FAIL, ERROR, MARGINAL, PASS]
++SEVERITY = [ERROR, FAIL, MARGINAL, PASS]
+ 
+ _SCALE = {"V": ("V", 1.0), "mV": ("V", 0.001), "A": ("A", 1.0), "mA": ("A", 0.001), "C": ("C", 1.0)}
+ 

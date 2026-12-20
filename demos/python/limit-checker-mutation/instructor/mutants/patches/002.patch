@@ -1,0 +1,13 @@
+diff --git a/limits.py b/limits.py
+index c9e1f1b..ad76660 100644
+--- a/limits.py
++++ b/limits.py
+@@ -63,7 +63,7 @@ def check(measurement: Measurement, limit: Limit) -> str:
+ 
+     if limit.low is not None and value < limit.low:
+         return FAIL
+-    if limit.high is not None and value > limit.high:
++    if limit.high is not None and value >= limit.high:
+         return FAIL
+ 
+     if limit.low is not None and limit.high is not None:

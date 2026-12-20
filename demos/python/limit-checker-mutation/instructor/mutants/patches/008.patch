@@ -1,0 +1,13 @@
+diff --git a/limits.py b/limits.py
+index c9e1f1b..1faba56 100644
+--- a/limits.py
++++ b/limits.py
+@@ -54,7 +54,7 @@ def convert(value: float, from_unit: str, to_unit: str) -> float | None:
+ 
+ def check(measurement: Measurement, limit: Limit) -> str:
+     value = measurement.value
+-    if value is None or math.isnan(value):
++    if value is None:
+         return ERROR
+ 
+     value = convert(value, measurement.unit, limit.unit)

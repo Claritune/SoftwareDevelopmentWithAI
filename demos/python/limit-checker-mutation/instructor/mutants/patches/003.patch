@@ -1,0 +1,13 @@
+diff --git a/limits.py b/limits.py
+index c9e1f1b..d5b4890 100644
+--- a/limits.py
++++ b/limits.py
+@@ -68,7 +68,7 @@ def check(measurement: Measurement, limit: Limit) -> str:
+ 
+     if limit.low is not None and limit.high is not None:
+         band = (limit.high - limit.low) * limit.guard_band_pct / 100
+-        if value < limit.low + band or value > limit.high - band:
++        if value <= limit.low + band or value > limit.high - band:
+             return MARGINAL
+ 
+     return PASS

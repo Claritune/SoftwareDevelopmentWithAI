@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<testsuite name="bench-02" tests="4">
+  <testcase classname="can.bus" name="test_heartbeat" time="2.1"></testcase>
+  <testcase classname="can.bus" name="test_

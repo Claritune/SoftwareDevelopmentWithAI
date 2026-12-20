@@ -1,0 +1,13 @@
+diff --git a/limits.py b/limits.py
+index c9e1f1b..44d40c5 100644
+--- a/limits.py
++++ b/limits.py
+@@ -117,7 +117,7 @@ def yield_report(runs: list[tuple[str, int, str]]) -> dict:
+     boards = len(last)
+     first_pass = sum(1 for v in first.values() if v in good)
+     final = sum(1 for _, v in last.values() if v in good)
+-    rejected = sorted(s for s, (_, v) in last.items() if v not in good)
++    rejected = [s for s, (_, v) in last.items() if v not in good]
+ 
+     return {
+         "boards": boards,

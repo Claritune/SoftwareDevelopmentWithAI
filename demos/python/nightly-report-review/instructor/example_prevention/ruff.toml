@@ -1,0 +1,21 @@
+# Add to pyproject.toml under [tool.ruff] and [tool.ruff.lint], or keep as ruff.toml.
+# Run in CI: ruff check src
+
+target-version = "py310"
+line-length = 110
+
+[lint]
+select = [
+    "E", "F",   # pycodestyle errors, pyflakes
+    "B",        # bugbear: mutable defaults (B006), and more
+    "S",        # bandit: SQL built from strings (S608), shell=True (S602), hardcoded secrets (S105)
+    "BLE",      # blind except
+    "SIM",      # simplifications
+]
+ignore = [
+    "S314",     # XML comes from our own benches, not from untrusted input
+]
+
+[lint.per-file-ignores]
+"tests/**" = ["S101"]   # assert is how tests work
+"src/nightly_report/notify.py" = ["S310"]   # URL comes from our own environment variable

@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-20T14:07:25.011644+00:00",
+  "config": {
+    "language": "python",
+    "test_command": "python3 -m pytest -q -x -p no:cacheprovider tests",
+    "source_patterns": [
+      "limits.py"
+    ],
+    "count_per_file": 20
+  },
+  "file_hashes": {
+    "limits.py": "b7c6ced94fb7a7d95cdb8e0eadb82d317bfd31328689574c6ead58e1cc664d92"
+  },
+  "mutants": [
+    {
+      "id": "001",
+      "file": "limits.py",
+      "line": 64,
+      "category": "relational_boundary",
+      "description": "Lower bound made exclusive: value <= low fails",
+      "patch_file": "patches/001.patch",
+      "status": "pending"
+    },
+    {
+      "id": "002",
+      "file": "limits.py",
+      "line": 66,
+      "category": "relational_boundary",
+      "description": "Upper bound made exclusive: value >= high fails",
+      "patch_file": "patches/002.patch",
+      "status": "pending"
+    },
+    {
+      "id": "003",
+      "file": "limits.py",
+      "line": 71,
+      "category": "relational_boundary",
+      "description": "Guard band lower edge inclusive: low + band counts as MARGINAL",
+      "patch_file": "patches/003.patch",
+      "status": "pending"
+    },
+    {
+      "id": "004",
+      "file": "limits.py",
+      "line": 71,
+      "category": "relational_boundary",
+      "description": "Guard band upper edge inclusive: high - band counts as MARGINAL",
+      "patch_file": "patches/004.patch",
+      "status": "pending"
+    },
+    {
+      "id": "005",
+      "file": "limits.py",
+      "line": 70,
+      "category": "arithmetic_operator",
+      "description": "Guard band computed as percent of high instead of range",
+      "patch_file": "patches/005.patch",
+      "status": "pending"
+    },
+    {
+      "id": "006",
+      "file": "limits.py",
+      "line": 70,
+      "category": "constant_mutation",
+      "description": "Guard band percent divided by 1000 instead of 100",
+      "patch_file": "patches/006.patch",
+      "status": "pending"
+    },
+    {
+      "id": "007",
+      "file": "limits.py",
+      "line": 69,
+      "category": "logical_operator",
+      "description": "Guard band applied when only one bound is set",
+      "patch_file": "patches/007.patch",
+      "status": "pending"
+    },
+    {
+      "id": "008",
+      "file": "limits.py",
+      "line": 57,
+      "category": "exception_handling",
+      "description": "NaN no longer treated as ERROR",
+      "patch_file": "patches/008.patch",
+      "status": "pending"
+    },
+    {
+      "id": "009",
+      "file": "limits.py",
+      "line": 52,
+      "category": "arithmetic_operator",
+      "description": "Unit conversion factors inverted",
+      "patch_file": "patches/009.patch",
+      "status": "pending"
+    },
+    {
+      "id": "010",
+      "file": "limits.py",
+      "line": 50,
+      "category": "removed_call",
+      "description": "Check for incompatible base units removed",
+      "patch_file": "patches/010.patch",
+      "status": "pending"
+    },
+    {
+      "id": "011",
+      "file": "limits.py",
+      "line": 85,
+      "category": "return_value",
+      "description": "Measurement without a limit reported as PASS instead of NO_LIMIT",
+      "patch_file": "patches/011.patch",
+      "status": "pending"
+    },
+    {
+      "id": "012",
+      "file": "limits.py",
+      "line": 89,
+      "category": "removed_call",
+      "description": "Missing required measurement no longer forces ERROR",
+      "patch_file": "patches/012.patch",
+      "status": "pending"
+    },
+    {
+      "id": "013",
+      "file": "limits.py",
+      "line": 15,
+      "category": "collection_operation",
+      "description": "Severity order swaps FAIL and ERROR",
+      "patch_file": "patches/013.patch",
+      "status": "pending"
+    },
+    {
+      "id": "014",
+      "file": "limits.py",
+      "line": 78,
+      "category": "return_value",
+      "description": "Empty board returns PASS",
+      "patch_file": "patches/014.patch",
+      "status": "pending"
+    },
+    {
+      "id": "015",
+      "file": "limits.py",
+      "line": 98,
+      "category": "relational_boundary",
+      "description": "Retest allowed on the last attempt",
+      "patch_file": "patches/015.patch",
+      "status": "pending"
+    },
+    {
+      "id": "016",
+      "file": "limits.py",
+      "line": 98,
+      "category": "collection_operation",
+      "description": "MARGINAL boards also retested",
+      "patch_file": "patches/016.patch",
+      "status": "pending"
+    },
+    {
+      "id": "017",
+      "file": "limits.py",
+      "line": 113,
+      "category": "logical_operator",
+      "description": "Last attempt picked by arrival order instead of highest attempt",
+      "patch_file": "patches/017.patch",
+      "status": "pending"
+    },
+    {
+      "id": "018",
+      "file": "limits.py",
+      "line": 116,
+      "category": "collection_operation",
+      "description": "MARGINAL not counted as a good board in the yield",
+      "patch_file": "patches/018.patch",
+      "status": "pending"
+    },
+    {
+      "id": "019",
+      "file": "limits.py",
+      "line": 104,
+      "category": "constant_mutation",
+      "description": "Yield rounded to whole percent",
+      "patch_file": "patches/019.patch",
+      "status": "pending"
+    },
+    {
+      "id": "020",
+      "file": "limits.py",
+      "line": 120,
+      "category": "return_value",
+      "description": "Rejected list not sorted",
+      "patch_file": "patches/020.patch",
+      "status": "pending"
+    }
+  ],
+  "summary": null
+}

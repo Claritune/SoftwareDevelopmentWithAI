@@ -1,0 +1,13 @@
+diff --git a/limits.py b/limits.py
+index c9e1f1b..d2a7a64 100644
+--- a/limits.py
++++ b/limits.py
+@@ -113,7 +113,7 @@ def yield_report(runs: list[tuple[str, int, str]]) -> dict:
+         if serial not in last or attempt > last[serial][0]:
+             last[serial] = (attempt, verdict)
+ 
+-    good = (PASS, MARGINAL)
++    good = (PASS,)
+     boards = len(last)
+     first_pass = sum(1 for v in first.values() if v in good)
+     final = sum(1 for _, v in last.values() if v in good)

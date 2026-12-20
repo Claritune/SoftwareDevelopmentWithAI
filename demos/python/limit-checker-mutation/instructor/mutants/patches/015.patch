@@ -1,0 +1,13 @@
+diff --git a/limits.py b/limits.py
+index c9e1f1b..920df0c 100644
+--- a/limits.py
++++ b/limits.py
+@@ -95,7 +95,7 @@ def check_board(measurements: list[Measurement], limits: list[Limit]) -> BoardRe
+ 
+ 
+ def should_retest(verdict: str, attempt: int, max_attempts: int = 3) -> bool:
+-    return verdict in (FAIL, ERROR) and attempt < max_attempts
++    return verdict in (FAIL, ERROR) and attempt <= max_attempts
+ 
+ 
+ def _percent(part: int, whole: int) -> float:
