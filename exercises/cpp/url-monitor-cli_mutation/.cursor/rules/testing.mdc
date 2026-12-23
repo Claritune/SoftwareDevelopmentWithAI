@@ -1,0 +1,27 @@
+---
+description: Testing conventions for urlmon
+globs: tests/**/*.cpp
+alwaysApply: false
+---
+
+# Testing
+
+- Unit tests cover logic without the network: `classify` (200-only rule), stats
+  accumulation/serialization, and one monitor cycle (`run_cycle`). No network
+  calls in unit tests.
+- To test the monitor, replace the website with a test double from
+  `tests/fake_site.hpp`: `FakeSite` (scripted responses per URL, records calls)
+  or `MockChecker` (gmock). Both implement `UrlChecker`.
+- Keep tests deterministic: construct `CheckResult` values directly instead of
+  performing real HTTP requests.
+- Tests use **GoogleTest** (fetched by CMake). Add new test files to the
+  `urlmon_tests` target; `gtest_discover_tests` registers each `TEST` with ctest,
+  so `ctest --test-dir build` runs the full suite.
+- Network behavior is verified **manually** against `httpbin.org`
+  (e.g. `/status/200`, `/status/404`, `/status/503`), not in automated tests.
+
+```cpp
+// GOOD: pure, deterministic — no network
+CheckResult r; r.http_status = 503;
+EXPECT_EQ(classify(r), Status::Down);
+```
