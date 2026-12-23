@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lobby - Gamer</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="lobby.js"></script>
+</head>
+<body>
+  <main>
+    <p><a href="index.html">All games</a></p>
+    <h1 id="title">Lobby</h1>
+
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <section class="card" aria-labelledby="create-heading">
+      <h2 id="create-heading">Start a game</h2>
+      <form id="create-form">
+        <p>
+          <label for="name">Your name (1 to 24 characters)</label><br>
+          <input id="name" name="name" type="text" autocomplete="nickname">
+        </p>
+        <fieldset>
+          <legend>Mode</legend>
+          <label><input type="radio" name="mode" value="versus" checked> Versus: a second player joins from this lobby</label><br>
+          <label><input type="radio" name="mode" value="hotseat"> Hot-seat: both players use this window</label>
+        </fieldset>
+        <p><button class="button" type="submit" id="create">Create</button></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="waiting-heading">
+      <h2 id="waiting-heading">Waiting for a player</h2>
+      <p class="error" id="list-error" role="alert" hidden></p>
+      <p class="muted" id="waiting-empty" hidden>No sessions are waiting. Create one above.</p>
+      <ul id="waiting"></ul>
+    </section>
+  </main>
+</body>
+</html>
